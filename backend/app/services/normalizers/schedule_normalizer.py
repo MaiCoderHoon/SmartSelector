@@ -62,14 +62,13 @@ class ScheduleNormalizer:
                 else:
                     unique_faculty.add(faculty)
                 
-                # Track duplicates by course name. If no course name, use faculty to avoid filtering distinct empty-course rows
-                subject_key = course if course else f"__no_course_faculty_{faculty}__"
-                
-                if subject_key in seen_subjects:
+                # Track duplicates by course name. Without a course name, the same
+                # faculty can teach several subjects, so those are all kept.
+                if course and course in seen_subjects:
                     stats["duplicate_rows_removed"] += 1
                     continue
                     
-                seen_subjects.add(subject_key)
+                seen_subjects.add(course)
                 
                 normalized_subjects.append({
                     "course": course,

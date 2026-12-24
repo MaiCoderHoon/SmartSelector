@@ -7,7 +7,7 @@ import type { AxiosError } from 'axios';
 export const useUpload = () => {
   const [progress, setProgress] = useState(0);
 
-  const mutation = useMutation<UploadResponse, AxiosError<{ detail: string }>, File[]>({
+  const mutation = useMutation<UploadResponse, AxiosError<{ detail: unknown }>, File[]>({
     mutationFn: (files: File[]) => uploadFile(files, setProgress),
     onSettled: () => {
       // Keep progress at 100 for a moment before clearing if needed,

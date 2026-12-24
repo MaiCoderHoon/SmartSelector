@@ -1,5 +1,6 @@
 import os
 import shutil
+from uuid import uuid4
 from fastapi import UploadFile
 
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "..", "uploads")
@@ -10,7 +11,9 @@ async def save_upload_file(file: UploadFile) -> str:
     Saves an uploaded file to the local uploads directory.
     Returns the final file path.
     """
-    file_path = os.path.join(UPLOAD_DIR, file.filename)
+    # Never build the path from the client's filename, which can contain "../"
+    extension = os.path.splitext(file.filename)[1].lower()
+    file_path = os.path.join(UPLOAD_DIR, f"{uuid4().hex}{extension}")
     
     try:
         with open(file_path, "wb") as buffer:

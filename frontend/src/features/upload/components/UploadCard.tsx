@@ -125,8 +125,15 @@ export const UploadCard: React.FC<UploadCardProps> = ({ onUploadSuccess }) => {
                   <CheckCircle2 className="w-5 h-5 mr-3" />
                   <div>
                     <p className="text-sm font-semibold">Upload complete</p>
-                    <p className="text-xs opacity-90">Your file is ready for processing.</p>
+                    <p className="text-xs opacity-90">Your rankings are below.</p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => handleRemove()}
+                    className="ml-auto px-3 py-1.5 text-sm font-medium bg-white border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
+                  >
+                    Upload another
+                  </button>
                 </div>
               )}
               
@@ -134,7 +141,7 @@ export const UploadCard: React.FC<UploadCardProps> = ({ onUploadSuccess }) => {
                 <div className="flex justify-end gap-3 mt-6">
                   <button
                     type="button"
-                    onClick={handleRemove}
+                    onClick={() => handleRemove()}
                     className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
                   >
                     Cancel
